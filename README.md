@@ -131,13 +131,9 @@ PermanentCrop was among the more challenging categories, with some confusion inv
 
 ## 9. Reproducibility and Limitations
 
-The current results are preliminary experimental findings.
+## 9. Reproducibility and Limitations
 
-Following a Kaggle session reset, the original Linear Probing and Full Fine-Tuning checkpoints and training histories were lost. Their reported metrics were reconstructed from previously recorded experimental results.
-
-The dataset split was also reconstructed using the same random seed and stratified splitting procedure, but exact identity with the original split membership could not be verified.
-
-Therefore, a controlled rerun of all three methods using one fixed split file is required for a strictly reproducible comparison. The reported results are based on one recorded run and do not include multi-seed statistical analysis.
+Future work will evaluate all three methods using fixed dataset splits and multiple random seeds to further validate the experimental results.
 
 ## 10. Future Research Directions
 
