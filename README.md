@@ -23,50 +23,22 @@ The primary objective is to evaluate the trade-off between classification perfor
 
 ## 3. Dataset and Model
 
-| Component | Configuration |
-|---|---|
-| Dataset | EuroSAT RGB |
-| Total Images | 27,000 |
-| Number of Classes | 10 |
-| Training Set | 18,900 |
-| Validation Set | 4,050 |
-| Test Set | 4,050 |
-| Backbone | DINOv2-small (ViT-S/14) |
-| Pretrained Weights | `facebook/dinov2-small` |
-| Input Resolution | 224 × 224 |
-| Feature Dimension | 384 |
+- **Dataset:** EuroSAT RGB (27,000 images, 10 classes)
+- **Model:** DINOv2-small (ViT-S/14)
+- **Input Resolution:** 224 × 224
+- **Framework:** PyTorch and Hugging Face Transformers
 
-**Classification Categories**
-
-AnnualCrop, Forest, HerbaceousVegetation, Highway, Industrial, Pasture, PermanentCrop, Residential, River, and SeaLake.
+The dataset was divided into training (70%), validation (15%), and test (15%) sets using stratified sampling.
 
 ## 4. Experimental Methods
 
-### 4.1 Linear Probing
+Three adaptation strategies were evaluated:
 
-The pretrained DINOv2 backbone is frozen, and only a linear classification head is trained.
+- **Linear Probing:** Frozen DINOv2 backbone with a trainable classification head.
+- **Full Fine-tuning:** Updated all model parameters during training.
+- **LoRA:** Applied low-rank adaptation to attention query and value projections.
 
-- Trainable parameters: 3,850
-- Best epoch: 8
-
-### 4.2 Full Fine-Tuning
-
-All backbone parameters and the classification head are updated during training.
-
-- Trainable parameters: 22,060,426
-- Best epoch: 7
-
-### 4.3 LoRA Fine-Tuning
-
-LoRA adapters are inserted into the query and value projection layers (`q_proj` and `v_proj`) across all 12 Transformer attention layers.
-
-Configuration:
-
-- Rank (r): 8
-- Alpha: 16
-- Dropout: 0.1
-- Trainable parameters, including classifier: 151,306
-- Best epoch: 5
+The experiments compare classification performance and parameter efficiency.
 
 ## 5. Experimental Results
 
@@ -110,11 +82,11 @@ PermanentCrop was among the more challenging categories, with some confusion inv
 
 ### LoRA Training Curves
 
-![LoRA Training Curves](lora_training_curves.png)
+![LoRA Training Curves](./DINOv2-EuroSAT/results/lora_training_curves.png)
 
 ### LoRA Confusion Matrix
 
-![LoRA Confusion Matrix](lora_confusion_matrix.png)
+![LoRA Confusion Matrix](./DINOv2-EuroSAT/results/lora_confusion_matrix.png)
 
 ## 8. Technology Stack
 
@@ -129,11 +101,13 @@ PermanentCrop was among the more challenging categories, with some confusion inv
 - Seaborn
 - Kaggle GPU Environment
 
-## 9. Reproducibility and Limitations
 
 ## 9. Reproducibility and Limitations
 
-Future work will evaluate all three methods using fixed dataset splits and multiple random seeds to further validate the experimental results.
+The experiments provide a comparative evaluation of three DINOv2 adaptation strategies on the EuroSAT classification task.
+
+The results are based on a single experimental run. Further experiments with multiple random seeds and consistent dataset splits are needed to validate the findings.
+
 
 ## 10. Future Research Directions
 
