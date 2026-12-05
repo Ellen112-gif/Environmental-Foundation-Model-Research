@@ -4,7 +4,7 @@
 ## 1. Abstract
 
 This project investigates three transfer-learning strategies for
-remote sensing image classification using DINOv2-small:
+remote sensing image classification using DINOv2-small (ViT-S/14):
 Linear Probing, Full Fine-tuning, and LoRA Fine-tuning.
 
 Experiments were conducted on the RGB version of the EuroSAT dataset.
@@ -35,7 +35,7 @@ Pasture, PermanentCrop, Residential, River, SeaLake.
 
 ## 3. Model
 
-- Backbone: DINOv2-small
+- Backbone: DINOv2-small (ViT-S/14)
 - Pretrained model: facebook/dinov2-small
 - Backbone parameters: approximately 22.06 million
 - Hidden dimension: 384
