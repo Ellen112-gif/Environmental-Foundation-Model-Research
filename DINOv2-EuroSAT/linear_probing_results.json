@@ -1,0 +1,12 @@
+{
+    "method": "Linear Probing",
+    "model": "DINOv2-small",
+    "best_val_accuracy": 0.9506,
+    "test_accuracy": 0.9548,
+    "macro_f1": 0.9523,
+    "weighted_f1": 0.9548,
+    "trainable_parameters": 3850,
+    "total_parameters": 22060426,
+    "epochs": 10,
+    "best_epoch": 8
+}

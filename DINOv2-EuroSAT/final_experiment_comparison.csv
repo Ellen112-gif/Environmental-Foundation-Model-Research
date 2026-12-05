@@ -1,0 +1,4 @@
+Method,Best Epoch,Best Val Accuracy (%),Test Accuracy (%),Macro F1 (%),Weighted F1 (%),Trainable Parameters
+Linear Probing,8,95.06,95.48,95.23,95.48,3850
+Full Fine-tuning,7,98.35000000000001,98.15,98.09,98.15,22060426
+LoRA Fine-tuning,5,97.82716049382717,98.12345679012346,98.06996692719461,98.12421267980923,151306
